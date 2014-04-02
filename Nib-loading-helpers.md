@@ -11,3 +11,10 @@ For views which have a nib as well as an implementation (for instance, with outl
 5. Give the view a unique restoration identifier beginning with "placeholder" (e.g. "placeholder-FooClass")
 
 When this nib is loaded, the view will be correctly instantiated with its inner bindings and constraints set up, preserving its outer bindings and constraints.  This aims to make it easier to reuse view classes with nibs as well as implementation files in larger projects.
+
+![Containing Nib](http://i.imgur.com/Bzyc4gH.png)
+![Reused View Nib](http://i.imgur.com/CsaUdza.png)
+![Reused View Files](http://i.imgur.com/jK3rKaH.png)
+
+![Before](http://i.imgur.com/nbDMq9V.png)
+![After](http://i.imgur.com/EDKmJrW.png)
