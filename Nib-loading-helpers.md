@@ -12,9 +12,25 @@ For views which have a nib as well as an implementation (for instance, with outl
 
 When this nib is loaded, the view will be correctly instantiated with its inner bindings and constraints set up, preserving its outer bindings and constraints.  This aims to make it easier to reuse view classes with nibs as well as implementation files in larger projects.
 
-![Containing Nib](http://i.imgur.com/Bzyc4gH.png)
-![Reused View Nib](http://i.imgur.com/CsaUdza.png)
+For example, say you have a view class ReusedView:
+
 ![Reused View Files](http://i.imgur.com/jK3rKaH.png)
 
-![Before](http://i.imgur.com/nbDMq9V.png)
+
+ReusedView has a ReusedView.xib with some layout and bindings that you want to re-use:
+
+![Reused View Nib](http://i.imgur.com/CsaUdza.png)
+
+
+To load ReusedView.xib from within MainController's xib you set up MainController's xib as follows:
+
+![Containing Nib](http://i.imgur.com/Bzyc4gH.png)
+
+
+The placeholder view is replaced by the view specified by ReusedView.xib.  The binding of the ReusedView instance to the MainController's reusedView property declared in MainController.xib is maintained with the replacing instance:
+
 ![After](http://i.imgur.com/EDKmJrW.png)
+
+
+Without the helper, you would simply have a view that looks like this:
+![Before](http://i.imgur.com/nbDMq9V.png)
