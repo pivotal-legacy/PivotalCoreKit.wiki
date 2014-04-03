@@ -34,28 +34,30 @@ The placeholder view is replaced by the view specified by ReusedView.xib.  The b
 ![After](http://i.imgur.com/EDKmJrW.png)
 
 
-Without the helper, you would simply have a view that looks like this:
-![Before](http://i.imgur.com/nbDMq9V.png)
-
-
 #Loading nib-based ViewControllers
 
 It is also possible to load a child view controller's nib-based view from a parent view controller's nib.
 In order to do this you need to:
 
-1. Add a view controller to the parent view controller's xib
-2. Add a placeholder view in the parent view's xib
+1. Add a child view controller to the parent view controller's nib
+2. Add a placeholder view in the parent view controller's nib
 3. Assign the placeholder view to the child controller's view outlet
 4. Give the placeholder view a unique restoration identifier beginning with "placeholder"
-5. The parent view controller should have the following lines of code in viewDidLoad
+5. Add the following lines of code in the parent view controller's viewDidLoad
 
 ```obj-c
 [self addChildViewController:self.childViewController];
 [self.childViewController didMoveToParentViewController:self];
 ```
 
-For example, with a nib-based child view controller that looks like this:
+For example, with ChildViewController's nib that looks like this:
 
-Set up the parent view controller's nib to like this:
+![Child View Controller](http://i.imgur.com/iYGNFsK.png)
 
-The result is that the
+Set up the containing view controller with a nib like this (where the child view controller's class is set to ChildViewController):
+
+![Containing View Controller](http://i.imgur.com/adcPcvq.png)
+
+The placeholder view bound as ChildViewController's view in MainController's nib will be replaced by the view specified in ChildViewController.xib. All of the bindings in ChildViewController.xib and all of the layout specified in MainController's nib will be maintained:
+
+![Containing View Controller with Inserted Child](http://i.imgur.com/AuCC9Q4.png)
