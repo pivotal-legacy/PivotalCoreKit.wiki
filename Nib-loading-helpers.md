@@ -2,6 +2,8 @@ UIKit+PivotalCore adds categories on UIView and UIViewController which aim to ma
 
 To use this functionality, a few steps are required:
 
+#Loading nib-based Views
+
 For views which have a nib as well as an implementation (for instance, with outlets or actions bound back to the instance)
 
 1. Lay out your containing view's nib, and place a placeholder view for the class you want to instantiate
@@ -34,3 +36,26 @@ The placeholder view is replaced by the view specified by ReusedView.xib.  The b
 
 Without the helper, you would simply have a view that looks like this:
 ![Before](http://i.imgur.com/nbDMq9V.png)
+
+
+#Loading nib-based ViewControllers
+
+It is also possible to load a child view controller's nib-based view from a parent view controller's nib.
+In order to do this you need to:
+
+1. Add a view controller to the parent view controller's xib
+2. Add a placeholder view in the parent view's xib
+3. Assign the placeholder view to the child controller's view outlet
+4. Give the placeholder view a unique restoration identifier beginning with "placeholder"
+5. The parent view controller should have the following lines of code in viewDidLoad
+
+```obj-c
+[self addChildViewController:self.childViewController];
+[self.childViewController didMoveToParentViewController:self];
+```
+
+For example, with a nib-based child view controller that looks like this:
+
+Set up the parent view controller's nib to like this:
+
+The result is that the
