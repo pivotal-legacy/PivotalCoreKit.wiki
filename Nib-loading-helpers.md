@@ -2,7 +2,7 @@ UIKit+PivotalCore adds categories on UIView and UIViewController which aim to ma
 
 To use this functionality, a few steps are required:
 
-#Loading nib-based Views
+## Loading nib-based Views
 
 For views which have a nib as well as an implementation (for instance, with outlets or actions bound back to the instance)
 
@@ -34,7 +34,7 @@ The placeholder view is replaced by the view specified by ReusedView.xib.  The b
 ![After](http://i.imgur.com/EDKmJrW.png)
 
 
-#Loading nib-based ViewControllers
+## Loading nib-based ViewControllers
 
 It is also possible to load a child view controller's nib-based view from a parent view controller's nib.
 In order to do this you need to:
