@@ -8,7 +8,7 @@ For views which have a nib as well as an implementation (for instance, with outl
 
 1. Lay out your containing view's nib, and place a placeholder view for the class you want to instantiate
 2. Edit the view's class to be the class you want to load
-3. Ensure the class you want to load has a nib with the same name as the class (e.g. FooClass.{h,m} has a corresponding nib FooClass.xib, FooClass~iphone.xib, or FooClass~ipad.xib)
+3. Ensure the class you want to load has a nib with the same name as the class (e.g. FooClass.{h,m} has a corresponding nib FooClass.xib, FooClass\~iphone.xib, or FooClass\~ipad.xib)
 4. Set it up with autolayout constraints if appropriate
 5. Give the view a unique restoration identifier beginning with "placeholder" (e.g. "placeholder-FooClass")
 
